@@ -13,5 +13,5 @@ py tracker.py
 - CSV files saving and loading
 
 ## Note
-I used Claude(an AI assistant) to CSV saing and loading, and for help debugging.
+I used Claude(an AI assistant) to CSV saving and loading, and for help debugging.
 I wrote the logic myself and can explain each part.
