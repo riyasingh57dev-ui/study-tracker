@@ -12,3 +12,6 @@ py tracker.py
 - Order and execution of multiple functions called inside a function
 - CSV files saving and loading
 
+## Note
+I used Claude(an AI assistant) to CSV saing and loading, and for help debugging.
+I wrote the logic myself and can explain each part.
