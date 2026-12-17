@@ -1,6 +1,6 @@
+import csv
 
-
-tasks = [{"topic":"maths","minutes":30},{"topic":"physics","minutes":20}]
+tasks = []
 
 def add():
     topic = input("Topic: ")
@@ -20,9 +20,28 @@ def final():
     for task in tasks:
         total = total + task["minutes"]
     return total
-        
+
+def save():
+    with open("task.csv", "w",newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=["topic","minutes"])
+        writer.writeheader()
+        for task in tasks:
+            writer.writerow(task)
+
+def load():
+    try:
+        with open("task.csv","r") as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                row["minutes"] = int(row["minutes"])
+                tasks.append(row)
+    except FileNotFoundError:
+        pass
+
 def main():
+    load()
     add_task()
+    save()
     for task in tasks:
         print(task["topic"],"-",task["minutes"],"min")
     print(final(),"mins")
